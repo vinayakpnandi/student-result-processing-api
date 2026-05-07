@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="analytics-container">
+
+        <div class="analytics-card">
+
+            <h2>📊 Student Analytics Dashboard</h2>
+
+            <button onclick="loadAnalytics()">
+                Load Analytics
+            </button>
+
+            <div id="analyticsData">
+
+                <p style="color:white; text-align:center; margin-top:20px;">
+                    Click the button to load analytics
+                </p>
+
+            </div>
+
+            <br>
+
+            <a href="/">
+
+                <button>
+                    ⬅ Back To Home
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        async function loadAnalytics() {
+
+            const response =
+                await fetch('/analytics');
+
+            const data =
+                await response.json();
+
+            document.getElementById(
+                'analyticsData'
+            ).innerHTML = `
+
+                <!-- MAIN STATS -->
+
+                <div class="stats">
+
+                    <div class="stat-box">
+                        <h3>${data.total_students}</h3>
+                        <p>Total Students</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.average_total_marks}</h3>
+                        <p>Average Marks</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.topper.name}</h3>
+                        <p>Overall Topper</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.pass_percentage}%</h3>
+                        <p>Pass Percentage</p>
+                    </div>
+
+                </div>
+
+
+                <!-- SUBJECT AVERAGES -->
+
+                <div class="section-title">
+                    📘 Subject Averages
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-box">
+                        <h3>${data.subject_averages.maths}</h3>
+                        <p>Maths Average</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.subject_averages.science}</h3>
+                        <p>Science Average</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.subject_averages.english}</h3>
+                        <p>English Average</p>
+                    </div>
+
+                </div>
+
+
+                <!-- SUBJECT TOPPERS -->
+
+                <div class="section-title">
+                    🏆 Subject Toppers
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-box">
+                        <h3>${data.subject_toppers.maths}</h3>
+                        <p>Maths Topper</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.subject_toppers.science}</h3>
+                        <p>Science Topper</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.subject_toppers.english}</h3>
+                        <p>English Topper</p>
+                    </div>
+
+                </div>
+
+
+                <!-- GRADE DISTRIBUTION -->
+
+                <div class="section-title">
+                    🎓 Grade Distribution
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-box">
+                        <h3>${data.grade_distribution['A+'] || 0}</h3>
+                        <p>A+ Grade</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.grade_distribution['A'] || 0}</h3>
+                        <p>A Grade</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.grade_distribution['B'] || 0}</h3>
+                        <p>B Grade</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.grade_distribution['C'] || 0}</h3>
+                        <p>C Grade</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.grade_distribution['Fail'] || 0}</h3>
+                        <p>Fail</p>
+                    </div>
+
+                </div>
+
+
+                <!-- PERFORMANCE CATEGORIES -->
+
+                <div class="section-title">
+                    🚀 Performance Categories
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-box">
+                        <h3>${data.performance_categories.excellent}</h3>
+                        <p>Excellent Students</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.performance_categories.average}</h3>
+                        <p>Average Students</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.performance_categories.weak}</h3>
+                        <p>Weak Students</p>
+                    </div>
+
+                </div>
+
+
+                <!-- HIGHEST / LOWEST -->
+
+                <div class="section-title">
+                    📈 Marks Insights
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-box">
+                        <h3>${data.highest_total_marks}</h3>
+                        <p>Highest Marks</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.lowest_total_marks}</h3>
+                        <p>Lowest Marks</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.pass_students}</h3>
+                        <p>Passed Students</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>${data.fail_students}</h3>
+                        <p>Failed Students</p>
+                    </div>
+
+                </div>
+
+            `;
+        }
+    </script>
+
+</body>
+
+</html>

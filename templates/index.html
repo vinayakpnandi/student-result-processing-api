@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Result Processing System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="glass-card">
+
+            <h1>📊 Student Result Analytics</h1>
+
+            <p class="subtitle">
+                Smart Student Performance Processing & Analytics System
+            </p>
+
+            <!-- STUDENT FORM -->
+
+            <form id="studentForm">
+
+                <div class="input-group">
+
+                    <input type="text" id="name" placeholder="Enter Student Name" required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <input type="number" id="maths" placeholder="Enter Maths Marks" required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <input type="number" id="science" placeholder="Enter Science Marks" required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <input type="number" id="english" placeholder="Enter English Marks" required>
+
+                </div>
+
+                <button type="submit">
+                    ➕ Add Student
+                </button>
+
+            </form>
+
+            <!-- SUCCESS MESSAGE -->
+
+            <div id="message"></div>
+
+            <!-- ANALYTICS BUTTON -->
+
+            <a href="/analytics_page">
+
+                <button type="button" class="analytics-btn">
+
+                    📈 Open Analytics Dashboard
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        // ADD STUDENT
+
+        document.getElementById(
+            'studentForm'
+        ).addEventListener(
+
+            'submit',
+
+            async function(e) {
+
+                e.preventDefault();
+
+                const studentData = {
+
+                    name: document.getElementById(
+                        'name'
+                    ).value,
+
+                    maths: parseInt(
+                        document.getElementById(
+                            'maths'
+                        ).value
+                    ),
+
+                    science: parseInt(
+                        document.getElementById(
+                            'science'
+                        ).value
+                    ),
+
+                    english: parseInt(
+                        document.getElementById(
+                            'english'
+                        ).value
+                    )
+                };
+
+                const response =
+                    await fetch(
+                        '/add_student', {
+
+                            method: 'POST',
+
+                            headers: {
+
+                                'Content-Type': 'application/json'
+                            },
+
+                            body: JSON.stringify(
+                                studentData
+                            )
+
+                        });
+
+                const result =
+                    await response.json();
+
+                document.getElementById(
+                        'message'
+                    ).innerHTML =
+
+                    `<p class="success">
+                    ✅ ${result.message}
+                </p>`;
+
+                // RESET FORM
+
+                document.getElementById(
+                    'studentForm'
+                ).reset();
+
+            });
+    </script>
+
+</body>
+
+</html>
